@@ -1,5 +1,4 @@
 "use client";
-import LogoutButton from "./logout-button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -97,9 +96,6 @@ export default function Sidebar() {
                   >
                     <Icon size={18} strokeWidth={1.8} />
                     {item.name}
-                    {active && (
-                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />
-                    )}
                   </Link>
                 );
               })}
@@ -107,25 +103,6 @@ export default function Sidebar() {
           </div>
         ))}
       </nav>
-
-      {/* User profile */}
-      <div className="border-t border-white/[0.07] p-4">
-        <button className="flex w-full items-center gap-3 rounded-lg p-2 text-left hover:bg-white/[0.05]">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-700 text-sm font-semibold text-white">
-            PK
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-white">
-              Studio Admin
-            </p>
-            <p className="text-xs text-zinc-500">Administrator</p>
-          </div>
-          <ChevronDown size={16} className="text-zinc-500" />
-        </button>
-      </div>
-      <div className="mt-4 border-t border-white/10 pt-4">
-        <LogoutButton />
-      </div>
     </aside>
   );
 }
